@@ -1,0 +1,23 @@
+﻿CREATE TABLE IF NOT EXISTS customer (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键',
+    customer_code VARCHAR(50) NOT NULL COMMENT '客户编码',
+    customer_name VARCHAR(100) NOT NULL COMMENT '客户名称',
+    contact_name VARCHAR(50) DEFAULT NULL COMMENT '联系人',
+    phone VARCHAR(20) DEFAULT NULL COMMENT '联系电话',
+    address VARCHAR(255) DEFAULT NULL COMMENT '地址',
+    level VARCHAR(20) DEFAULT 'NORMAL' COMMENT '客户等级',
+    credit_limit DECIMAL(12,2) NOT NULL DEFAULT 0.00 COMMENT '信用额度',
+    debt_amount DECIMAL(12,2) NOT NULL DEFAULT 0.00 COMMENT '当前欠款',
+    username VARCHAR(50) NOT NULL COMMENT '客户端登录账号',
+    password VARCHAR(255) NOT NULL COMMENT '客户端登录密码',
+    role_code VARCHAR(30) NOT NULL DEFAULT 'CUSTOMER' COMMENT '角色编码',
+    status TINYINT NOT NULL DEFAULT 1 COMMENT '状态：1启用 0禁用',
+    remark VARCHAR(255) DEFAULT NULL COMMENT '备注',
+    create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted TINYINT NOT NULL DEFAULT 0 COMMENT '逻辑删除：0未删 1已删',
+    UNIQUE KEY uk_customer_code (customer_code),
+    UNIQUE KEY uk_customer_username (username),
+    KEY idx_customer_name (customer_name),
+    KEY idx_customer_phone (phone)
+) COMMENT='客户表';
