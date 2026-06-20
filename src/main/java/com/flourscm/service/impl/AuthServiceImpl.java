@@ -43,7 +43,7 @@ public class AuthServiceImpl implements AuthService {
             throw new BusinessException(403, "员工账号已禁用");
         }
         if (!SecurityConstants.ADMIN_ROLE_CODES.contains(employee.getRoleCode())) {
-            throw new BusinessException(403, "该账号无管理端登录权限");
+            throw new BusinessException(403, "该账号没有商家端登录权限");
         }
         validatePassword(requestDTO.getPassword(), employee.getPassword());
         LoginUser loginUser = buildLoginUser(
@@ -57,7 +57,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public LoginResponseVO clientLogin(LoginRequestDTO requestDTO) {
+    public LoginResponseVO portalLogin(LoginRequestDTO requestDTO) {
         Customer customer = customerMapper.selectOne(new LambdaQueryWrapper<Customer>()
                 .eq(Customer::getUsername, requestDTO.getUsername())
                 .eq(Customer::getDeleted, 0)
@@ -83,16 +83,16 @@ public class AuthServiceImpl implements AuthService {
     public CurrentUserVO adminCurrentUser() {
         LoginUser loginUser = SecurityUtils.getLoginUser();
         if (!SecurityConstants.USER_TYPE_EMPLOYEE.equals(loginUser.getUserType())) {
-            throw new BusinessException(403, "当前账号不是管理端用户");
+            throw new BusinessException(403, "当前账号不是商家身份用户");
         }
         return buildCurrentUser(loginUser);
     }
 
     @Override
-    public CurrentUserVO clientCurrentUser() {
+    public CurrentUserVO portalCurrentUser() {
         LoginUser loginUser = SecurityUtils.getLoginUser();
         if (!SecurityConstants.USER_TYPE_CUSTOMER.equals(loginUser.getUserType())) {
-            throw new BusinessException(403, "当前账号不是客户端用户");
+            throw new BusinessException(403, "当前账号不是客户身份用户");
         }
         return buildCurrentUser(loginUser);
     }

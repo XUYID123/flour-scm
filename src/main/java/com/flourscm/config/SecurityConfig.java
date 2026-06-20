@@ -52,10 +52,10 @@ public class SecurityConfig {
                                 "/v3/api-docs/**",
                                 "/actuator/health",
                                 "/admin/auth/login",
-                                "/client/auth/login"
+                                "/portal/auth/login"
                         ).permitAll()
                         .requestMatchers("/admin/**").hasAnyRole("ADMIN", "WAREHOUSE", "FINANCE")
-                        .requestMatchers("/client/**").hasRole("CUSTOMER")
+                        .requestMatchers("/portal/**").hasRole("CUSTOMER")
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex

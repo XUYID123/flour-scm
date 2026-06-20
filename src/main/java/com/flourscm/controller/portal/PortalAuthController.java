@@ -1,4 +1,4 @@
-package com.flourscm.controller.client;
+package com.flourscm.controller.portal;
 
 import com.flourscm.common.result.Result;
 import com.flourscm.dto.LoginRequestDTO;
@@ -14,20 +14,20 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/client/auth")
+@RequestMapping("/portal/auth")
 @RequiredArgsConstructor
-public class ClientAuthController {
+public class PortalAuthController {
 
     private final AuthService authService;
 
     @PostMapping("/login")
     public Result<LoginResponseVO> login(@Valid @RequestBody LoginRequestDTO requestDTO) {
-        return Result.success(authService.clientLogin(requestDTO));
+        return Result.success(authService.portalLogin(requestDTO));
     }
 
-    @GetMapping("/info")
-    public Result<CurrentUserVO> info() {
-        return Result.success(authService.clientCurrentUser());
+    @GetMapping({"/me", "/info"})
+    public Result<CurrentUserVO> me() {
+        return Result.success(authService.portalCurrentUser());
     }
 
     @PostMapping("/logout")

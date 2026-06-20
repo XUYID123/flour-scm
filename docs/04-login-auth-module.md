@@ -1,35 +1,44 @@
-﻿# 登录认证模块设计
+# 登录认证模块设计
 
 ## 1. 业务作用
 
-登录认证模块负责完成管理端员工登录、客户端客户登录、JWT 签发、当前登录人信息获取。
+登录认证模块负责完成商家身份登录、客户身份登录、JWT 签发、当前登录人信息获取。
 
 当前阶段目标：
 
-- 管理端员工通过用户名密码登录
-- 客户端客户通过用户名密码登录
+- 商家员工通过用户名密码登录
+- 客户通过用户名密码登录
 - 登录成功后签发 JWT
 - 通过 Token 获取当前登录人信息
 - 为后续员工管理、客户管理、订单管理提供统一登录基础
 
 ## 2. 涉及数据表
 
-- `employee`：员工登录账号
+- `employee`：商家员工登录账号
 - `customer`：客户登录账号
 
 ## 3. 接口设计
 
-### 管理端
+### 商家身份接口
 
 - `POST /admin/auth/login`
-- `GET /admin/auth/info`
+- `GET /admin/auth/me`
 - `POST /admin/auth/logout`
 
-### 客户端
+说明：
 
-- `POST /client/auth/login`
-- `GET /client/auth/info`
-- `POST /client/auth/logout`
+- 商家 Web 管理后台调用这组接口
+- 商家小程序端的轻量业务页、移动看板页也调用这组接口
+
+### 客户身份接口
+
+- `POST /portal/auth/login`
+- `GET /portal/auth/me`
+- `POST /portal/auth/logout`
+
+说明：
+
+- 客户在微信小程序 / H5 订货页面调用这组接口
 
 ## 4. Controller 怎么写
 
@@ -42,9 +51,9 @@ Controller 只做三件事：
 本模块拆成两个控制器：
 
 - `AdminAuthController`
-- `ClientAuthController`
+- `PortalAuthController`
 
-这样能保证 `/admin/**` 和 `/client/**` 的职责边界清晰。
+这样能保证商家身份和客户身份的职责边界清晰。
 
 ## 5. Service 怎么写
 
@@ -63,11 +72,11 @@ Mapper 使用 MyBatis Plus：
 - `EmployeeMapper extends BaseMapper<Employee>`
 - `CustomerMapper extends BaseMapper<Customer>`
 
-登录查询优先使用 LambdaQueryWrapper，先保证简单可读。
+登录查询优先使用 `LambdaQueryWrapper`，先保证简单可读。
 
 ## 7. 前端怎么调用
 
-### 管理端登录
+### 商家身份登录
 
 请求：
 
@@ -118,8 +127,10 @@ Flyway 会初始化两个演示账号：
 1. 启动 MySQL，并创建数据库 `flour_scm`
 2. 启动项目，让 Flyway 自动执行脚本
 3. 用 Postman 或 Knife4j 调用登录接口
-4. 复制返回的 Token，调用 `/admin/auth/info` 或 `/client/auth/info`
-5. 验证未携带 Token 时受保护接口返回 401
+4. 复制返回的 Token：
+   - 商家身份调用 `/admin/auth/me`
+   - 客户身份调用 `/portal/auth/me`
+5. 验证未携带 Token 时受保护接口返回 `401`
 
 ## 9. 当前模块边界
 

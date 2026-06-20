@@ -1,5 +1,6 @@
 package com.flourscm.security;
 
+import com.flourscm.exception.BusinessException;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
@@ -27,6 +28,9 @@ public class JwtTokenProvider {
     @PostConstruct
     public void init() {
         byte[] keyBytes = jwtProperties.getJwtSecret().getBytes(StandardCharsets.UTF_8);
+        if (keyBytes.length < 32) {
+            throw new BusinessException(500, "JWT密钥长度不足，至少需要32个字符");
+        }
         this.secretKey = Keys.hmacShaKeyFor(keyBytes);
     }
 

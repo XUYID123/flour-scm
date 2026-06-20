@@ -7,7 +7,8 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @ConfigurationProperties(prefix = "app.security")
 public class JwtProperties {
 
-    private String jwtSecret = "change_me_please_change_me_please";
+    private String jwtSecret = "flour-scm-jwt-secret-key-for-default-env-2026";
     private Long accessTokenExpireMinutes = 120L;
     private Long refreshTokenExpireDays = 15L;
 }
+

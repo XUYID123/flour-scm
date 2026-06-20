@@ -8,11 +8,11 @@ public interface AuthService {
 
     LoginResponseVO adminLogin(LoginRequestDTO requestDTO);
 
-    LoginResponseVO clientLogin(LoginRequestDTO requestDTO);
+    LoginResponseVO portalLogin(LoginRequestDTO requestDTO);
 
     CurrentUserVO adminCurrentUser();
 
-    CurrentUserVO clientCurrentUser();
+    CurrentUserVO portalCurrentUser();
 
     void logout();
 }

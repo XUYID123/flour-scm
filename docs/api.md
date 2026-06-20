@@ -1,6 +1,6 @@
 # API 设计说明
 
-## 管理端接口前缀
+## 商家身份接口前缀
 
 - `/admin/auth/**`
 - `/admin/employees/**`
@@ -15,7 +15,12 @@
 - `/admin/reports/**`
 - `/admin/agent/**`
 
-## 用户端接口前缀
+说明：
+
+- `flour-scm-admin` Web 管理后台调用这组接口
+- `flour-scm-portal` 中的商家小程序页面也调用这组接口
+
+## 客户身份接口前缀
 
 - `/portal/auth/**`
 - `/portal/products/**`
@@ -23,6 +28,10 @@
 - `/portal/orders/**`
 - `/portal/address/**`
 - `/portal/account/**`
+
+说明：
+
+- 这组接口只给客户订货页面使用
 
 ## 接口规范
 

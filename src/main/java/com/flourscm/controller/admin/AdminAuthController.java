@@ -25,8 +25,8 @@ public class AdminAuthController {
         return Result.success(authService.adminLogin(requestDTO));
     }
 
-    @GetMapping("/info")
-    public Result<CurrentUserVO> info() {
+    @GetMapping({"/me", "/info"})
+    public Result<CurrentUserVO> me() {
         return Result.success(authService.adminCurrentUser());
     }
 
